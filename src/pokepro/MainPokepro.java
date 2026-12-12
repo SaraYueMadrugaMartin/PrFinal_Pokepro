@@ -15,11 +15,10 @@ public class MainPokepro
 	final String AZUL = "\u001B[34m";
 	//
 	
-	String opcionSiNo = new String(BLANCO + "(" + VERDE + "s" + BLANCO + "/" + ROJO + "n" + BLANCO + ")");
-	
 	// Variables globales.
 	Scanner teclado = new Scanner(System.in); // Variable global para poder introducir entradas de teclado.
 	Pokepro[] pokepro = new Pokepro[9];
+	String opcionSiNo = (BLANCO + "(" + VERDE + "s" + BLANCO + "/" + ROJO + "n" + BLANCO + ")");
 	//
 	
 	/**
@@ -32,41 +31,6 @@ public class MainPokepro
 		
 		game.menuInicial();
     }
-	
-	/**
-	 * Método que se encarga de gestionar qué cabecera mostrar.
-	 * @param cabecera Nombre de la cabecera que se quiere mostrar.
-	 */
-	public void imprimirCabeceras(String cabecera)
-	{
-		if(cabecera == "titulo")
-		{
-			System.out.println("--------------------------------------------------------");
-			System.out.println(ROJO + "██████╗░░█████╗░██╗░░██╗███████╗██████╗░██████╗░░█████╗░" + BLANCO);
-			System.out.println(ROJO + "██╔══██╗██╔══██╗██║░██╔╝██╔════╝██╔══██╗██╔══██╗██╔══██╗" + BLANCO);
-			System.out.println(ROJO + "██████╔╝██║░░██║█████═╝░█████╗░░██████╔╝██████╔╝██║░░██║" + BLANCO);
-			System.out.println(ROJO + "██╔═══╝░██║░░██║██╔═██╗░██╔══╝░░██╔═══╝░██╔══██╗██║░░██║" + BLANCO);
-			System.out.println(ROJO + "██║░░░░░╚█████╔╝██║░╚██╗███████╗██║░░░░░██║░░██║╚█████╔╝" + BLANCO);
-			System.out.println(ROJO + "╚═╝░░░░░░╚════╝░╚═╝░░╚═╝╚══════╝╚═╝░░░░░╚═╝░░╚═╝░╚════╝░" + BLANCO);
-			System.out.println("--------------------------------------------------------");
-			
-			
-			System.out.println("\n\n¡Bienvenido a Pokepro!");
-			System.out.println("\n--------------------------");
-		}
-		else if(cabecera == "prokedex")
-		{
-		    System.out.println("*=====*=====*=====*=====*=====*=====*=====*=====*");
-		    System.out.println("███████████████████████████████████████████████████");
-		    System.out.println("█    ██    ███    ██  ██  █     █    ██     █  █  █");
-		    System.out.println("█  █  █  █  █  ██  █  █  ██  ████  █  █  ████  █  █");
-		    System.out.println("█    ██    ██  ██  █    ███    ██  █  █    ███   ██");
-		    System.out.println("█  ████  █  █  ██  █  █  ██  ████  █  █  ████  █  █");
-		    System.out.println("█  ████  █  ██    ██  ██  █     █    ██     █  █  █");
-		    System.out.println("▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀▀");
-		    System.out.println("*=====*=====*=====*=====*=====*=====*=====*=====*\n");
-		}
-	}
 	
 	/**
 	 * Método que se encarga de mostrar el menú inicial al jugador.
@@ -105,6 +69,41 @@ public class MainPokepro
 		    }
 		}
 	}
+		
+	/**
+	 * Método que se encarga de gestionar qué cabecera mostrar.
+	 * @param cabecera Nombre de la cabecera que se quiere mostrar.
+	 */
+	public void imprimirCabeceras(String cabecera)
+	{
+		if(cabecera.equals("titulo"))
+		{
+			System.out.println("--------------------------------------------------------");
+			System.out.println(ROJO + "██████╗░░█████╗░██╗░░██╗███████╗██████╗░██████╗░░█████╗░" + BLANCO);
+			System.out.println(ROJO + "██╔══██╗██╔══██╗██║░██╔╝██╔════╝██╔══██╗██╔══██╗██╔══██╗" + BLANCO);
+			System.out.println(ROJO + "██████╔╝██║░░██║█████═╝░█████╗░░██████╔╝██████╔╝██║░░██║" + BLANCO);
+			System.out.println(ROJO + "██╔═══╝░██║░░██║██╔═██╗░██╔══╝░░██╔═══╝░██╔══██╗██║░░██║" + BLANCO);
+			System.out.println(ROJO + "██║░░░░░╚█████╔╝██║░╚██╗███████╗██║░░░░░██║░░██║╚█████╔╝" + BLANCO);
+			System.out.println(ROJO + "╚═╝░░░░░░╚════╝░╚═╝░░╚═╝╚══════╝╚═╝░░░░░╚═╝░░╚═╝░╚════╝░" + BLANCO);
+			System.out.println("--------------------------------------------------------");
+			
+			
+			System.out.println("\n\n¡Bienvenido a Pokepro!");
+			System.out.println("\n--------------------------");
+		}
+		else if(cabecera.equals("prokedex"))
+		{
+		    System.out.println("*=====*=====*=====*=====*=====*=====*=====*=====*");
+		    System.out.println("███████████████████████████████████████████████████");
+		    System.out.println("█    ██    ███    ██  ██  █     █    ██     █  █  █");
+		    System.out.println("█  █  █  █  █  ██  █  █  ██  ████  █  █  ████  █  █");
+		    System.out.println("█    ██    ██  ██  █    ███    ██  █  █    ███   ██");
+		    System.out.println("█  ████  █  █  ██  █  █  ██  ████  █  █  ████  █  █");
+		    System.out.println("█  ████  █  ██    ██  ██  █     █    ██     █  █  █");
+		    System.out.println("███████████████████████████████████████████████████");
+		    System.out.println("*=====*=====*=====*=====*=====*=====*=====*=====*\n");
+		}
+	}
 	
 	/**
 	 * Método que se encarga de gestionar la lógica de las opciones que se ofrecen al jugador.
@@ -118,17 +117,12 @@ public class MainPokepro
 		{
 			System.out.println("¡Comienzas una nueva partida!");
 			// TODO: Lógica de pasar al primer mundo.
+			nuevoJuego();
 		}
 		else if(opcion == 1)
 		{
 			exportarProkedex();
-			System.out.println("¿Quieres volver al menú principal(1) o salir del juego(2)? \n(1/2)");
-			teclaSeleccionada = teclado.nextLine();
-			
-			if(teclaSeleccionada.equalsIgnoreCase("1"))
-				menuInicial();
-			else if(teclaSeleccionada.equalsIgnoreCase("2"))
-				System.exit(0);
+			preguntaContinuar();
 		}
 		else if(opcion == 2)
 		{
@@ -150,39 +144,113 @@ public class MainPokepro
 	}
 	
 	/**
+	 * Método que se encarga de gestionar la lógica de la opción de Nuevo Juego.
+	 * Ofrece al jugador elegir entre las tres PokePRO.
+	 * Lanza al siguiente nivel.
+	 */
+	public void nuevoJuego()
+	{
+		String teclaSeleccionada;
+		
+		System.out.println("Elige una PokePRO con la que jugar.");
+
+		System.out.println(".================================================.");
+	    System.out.println("|                                                |");
+	    System.out.println("|       . - .         . - .         . - .        |");
+	    System.out.println("|      (  o  ) 🌿    (  o  ) 🔥    (  o  ) 💧    |");
+	    System.out.println("|       ' - '         ' - '         ' - '        |");
+	    System.out.println("|        [1]           [2]           [3]         |");
+	    System.out.println("'================================================'");
+	    
+	    String seleccion = pedirPokePRO();
+	    
+	    if (seleccion.equals("1"))
+	        System.out.println("Has elegido a... " + Assets.VERDESAURIO_TYPE + " " + Assets.VERDESAURIO_NAME + " " + Assets.VERDESAURIO_EMOJI);
+	    else if (seleccion.equals("2"))
+	        System.out.println("Has elegido a... " + Assets.FLAMAMANDRA_TYPE + " " + Assets.FLAMAMANDRA_NAME + " " + Assets.FLAMAMANDRA_EMOJI);
+	    else if (seleccion.equals("3"))
+	        System.out.println("Has elegido a... " + Assets.SQUIRTUGA_TYPE + " " + Assets.SQUIRTUGA_NAME + " " + Assets.SQUIRTUGA_EMOJI);
+	    
+	    System.out.println("Pulsa ENTER para empezar tu partida en Pueblo Informática 🏠");
+	    
+	    do
+	    {
+	        teclaSeleccionada = teclado.nextLine();
+
+	        if (!teclaSeleccionada.isEmpty())
+	        	System.out.println("Debes pulsar ENTER para continuar.");
+
+	    }
+	    while (!teclaSeleccionada.isEmpty());
+	    
+	    System.out.println("Bienvenido a Pueblo Informática.");
+	    // Método para empezar en Pueblo Informática.
+	}
+	
+	/**
+	 * Método que gestiona la elección del jugador sobre las PokePRO.
+	 * Se repite la petición de la tecla hasta que el usuario introduce una opción válida (1, 2 o 3).
+	 * @return teclaSeleccionada La opción que elige el jugador de tipo String.
+	 */
+	public String pedirPokePRO()
+	{
+		String teclaSeleccionada;
+
+	    do
+	    {
+	    	System.out.print("Introduce el número de la PokePRO: ");
+	        teclaSeleccionada = teclado.nextLine();
+
+	        if (!teclaSeleccionada.equals("1") && !teclaSeleccionada.equals("2") && !teclaSeleccionada.equals("3"))
+	        	System.out.println("Tecla no válida, inténtalo de nuevo.");
+
+	    }
+	    while (!teclaSeleccionada.equals("1") && !teclaSeleccionada.equals("2") &&!teclaSeleccionada.equals("3"));
+	    
+	    return teclaSeleccionada;
+	}
+	
+	/**
 	 * Método que gestiona la lógica para la exportación del documento con la información de la PROkedex.
+	 * Imprime la cabecera y los datos de los pokemons.
 	 */
 	public void exportarProkedex()
 	{
 		File carpetaExports = new File("exports");
+		File archivo = new File(carpetaExports, "myLastPROkedex.txt");
 
 	    if (!carpetaExports.exists())
 	    	carpetaExports.mkdirs();
 
-	    File archivo = new File(carpetaExports, "prokedex.txt");
-
 	    try (BufferedWriter escritor = new BufferedWriter(new FileWriter(archivo)))
 	    {
+	    	escritor.write(
+	    			"*=====*=====*=====*=====*=====*=====*=====*=====*\n" +
+	    		    "███████████████████████████████████████████████████\n" +
+	    		    "█    ██    ███    ██  ██  █     █    ██     █  █  █\n" +
+	    		    "█  █  █  █  █  ██  █  █  ██  ████  █  █  ████  █  █\n" +
+	    		    "█    ██    ██  ██  █    ███    ██  █  █    ███   ██\n" +
+	    		    "█  ████  █  █  ██  █  █  ██  ████  █  █  ████  █  █\n" +
+	    		    "█  ████  █  ██    ██  ██  █     █    ██     █  █  █\n" +
+	    		    "███████████████████████████████████████████████████\n" +
+	    		    "*=====*=====*=====*=====*=====*=====*=====*=====*\n"
+	    		);
+            
 	        for (int i = 0; i < pokepro.length; i++)
 	        {
 	            if (pokepro[i] == null)
 	                pokepro[i] = new Pokepro();
-
+	            
 	            escritor.write("Number = " + pokepro[i].number);
 	            escritor.newLine();
-
 	            escritor.write("Name = " + pokepro[i].name);
 	            escritor.newLine();
-
 	            escritor.write("Emoji = " + pokepro[i].emoji);
 	            escritor.newLine();
-
 	            escritor.write("Type = " + pokepro[i].type);
 	            escritor.newLine();
-
 	            escritor.write("Descubierto = " + pokepro[i].descubierto);
 	            escritor.newLine();
-
 	            escritor.write("--------------------------");
 	            escritor.newLine();
 	        }
@@ -196,6 +264,12 @@ public class MainPokepro
 	    }
 	}
 	
+	/**
+	 * Método que gestiona la lógica de abrir la Prokédex.
+	 * Primero se inicializa la lista comprobando que los huecos del array estén vacíos.
+	 * Rellena los huecos del array vacíos con los atributos de cada uno de los pokemons.
+	 * Pregunta al usuario si quiere continuar en el juego o si quiere salir.
+	 */
 	public void abrirProkedex()
 	{
 		String teclaSeleccionada;
@@ -214,8 +288,40 @@ public class MainPokepro
 		    System.out.println("Descubierto = " + pokepro[i].descubierto);
 		    System.out.println("----------------------");
 		}
+		preguntaContinuar();
+	}
+	
+	public void preguntaContinuar()
+	{
+		String teclaSeleccionada;
 		
-		System.out.println("¿Quieres volver al menú principal(1) o salir del juego(2)? \n(1/2)");
-		teclaSeleccionada = teclado.nextLine();
+		do
+		{
+			System.out.println("¿Quieres volver al menú principal(1) o salir del juego(2)? \n(1/2)");
+			teclaSeleccionada = teclado.nextLine();
+			
+			if (!teclaSeleccionada.equals("1") && !teclaSeleccionada.equals("2"))
+				System.out.println("Tecla no válida, inténtalo de nuevo.");
+		}
+
+		while (!teclaSeleccionada.equals("1") && !teclaSeleccionada.equals("2"));
+		
+		if (teclaSeleccionada.equals("1"))
+			menuInicial();
+		else
+		{
+			System.out.println("¡Hasta otra! Tus pokémons te estarán esperando.");
+			System.exit(0);
+		}
 	}
 }
+
+/*
+ * TODO: Recordatorios menos prioritarios:
+ * - Asignar bien los colores correspondientes a cada tipo de texto (texto normal, avisos, sugerencias, etc).
+ * - ¿Quieres sobreescribir el archivo .txt?
+ * - Gestionar las opciones si falla la exportación del .txt.
+ * - Meter como pequeña carga (delays) ¿?
+ * - Comprobar todos las opciones malas que pueden meter los usuarios y gestionarlas.
+ * 
+ */
