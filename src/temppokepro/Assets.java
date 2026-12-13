@@ -1,4 +1,4 @@
-package pokepro;
+package temppokepro;
 
 public class Assets
 {

@@ -1,4 +1,4 @@
-package pokepro;
+package temppokepro;
 import java.util.Scanner;
 import java.io.File;
 import java.io.FileWriter;
@@ -12,23 +12,27 @@ public class MainPokepro
 	final String ROJO = "\u001B[31m";
 	final String AMARILLO = "\u001B[33m";
 	final String BLANCO = "\u001B[0m";
-	final String AZUL = "\u001B[34m";
+	final String AZUL = "\u001B[96m";
 	//
 	
-	// Variables globales.
+	// Variables globales de la clase.
 	Scanner teclado = new Scanner(System.in); // Variable global para poder introducir entradas de teclado.
 	Pokepro[] pokepro = new Pokepro[9];
 	String opcionSiNo = (BLANCO + "(" + VERDE + "s" + BLANCO + "/" + ROJO + "n" + BLANCO + ")");
+	Pokepro jugador;
+	MapasMundo mapa;
 	//
 	
 	/**
-	 * Método main del programa.
+	 * Método main del programa. Crea los objetos necesarios (mapa y jugador) y ejecuta el menú principal.
 	 * @param args
 	 */
 	public static void main(String[] args)
 	{
 		MainPokepro game = new MainPokepro();
 		
+		game.mapa = new MapasMundo();
+		game.jugador = new Pokepro();
 		game.menuInicial();
     }
 	
@@ -165,11 +169,26 @@ public class MainPokepro
 	    String seleccion = pedirPokePRO();
 	    
 	    if (seleccion.equals("1"))
-	        System.out.println("Has elegido a... " + Assets.VERDESAURIO_TYPE + " " + Assets.VERDESAURIO_NAME + " " + Assets.VERDESAURIO_EMOJI);
+	    {
+	    	jugador.name = Assets.VERDESAURIO_NAME;
+	    	jugador.type = Assets.VERDESAURIO_TYPE;
+	    	jugador.emoji = Assets.VERDESAURIO_EMOJI;
+	    	System.out.println("Has elegido a... " + Assets.VERDESAURIO_TYPE + " " + Assets.VERDESAURIO_NAME + " " + Assets.VERDESAURIO_EMOJI);
+	    }	    	
 	    else if (seleccion.equals("2"))
-	        System.out.println("Has elegido a... " + Assets.FLAMAMANDRA_TYPE + " " + Assets.FLAMAMANDRA_NAME + " " + Assets.FLAMAMANDRA_EMOJI);
+	    {
+	    	jugador.name = Assets.FLAMAMANDRA_NAME;
+	    	jugador.type = Assets.FLAMAMANDRA_TYPE;
+	    	jugador.emoji = Assets.FLAMAMANDRA_EMOJI;
+	    	System.out.println("Has elegido a... " + Assets.FLAMAMANDRA_TYPE + " " + Assets.FLAMAMANDRA_NAME + " " + Assets.FLAMAMANDRA_EMOJI);
+	    }
 	    else if (seleccion.equals("3"))
-	        System.out.println("Has elegido a... " + Assets.SQUIRTUGA_TYPE + " " + Assets.SQUIRTUGA_NAME + " " + Assets.SQUIRTUGA_EMOJI);
+	    {
+	    	jugador.name = Assets.SQUIRTUGA_NAME;
+	    	jugador.type = Assets.SQUIRTUGA_TYPE;
+	    	jugador.emoji = Assets.SQUIRTUGA_EMOJI;
+	    	System.out.println("Has elegido a... " + Assets.SQUIRTUGA_TYPE + " " + Assets.SQUIRTUGA_NAME + " " + Assets.SQUIRTUGA_EMOJI);
+	    }
 	    
 	    System.out.println("Pulsa ENTER para empezar tu partida en Pueblo Informática 🏠");
 	    
@@ -179,12 +198,11 @@ public class MainPokepro
 
 	        if (!teclaSeleccionada.isEmpty())
 	        	System.out.println("Debes pulsar ENTER para continuar.");
-
 	    }
 	    while (!teclaSeleccionada.isEmpty());
 	    
-	    System.out.println("Bienvenido a Pueblo Informática.");
-	    // Método para empezar en Pueblo Informática.
+	    System.out.println("¡Genial! Preparáos tu pokemon y tú para empezar una nueva aventura...");
+	    mapa.moverJugador(jugador.emoji);
 	}
 	
 	/**
@@ -323,5 +341,5 @@ public class MainPokepro
  * - Gestionar las opciones si falla la exportación del .txt.
  * - Meter como pequeña carga (delays) ¿?
  * - Comprobar todos las opciones malas que pueden meter los usuarios y gestionarlas.
- * 
+ * - Aviso si quieren salir: Si sales del juego, se perderán todos los datos de la PROkedex, ¿estás seguro que quieres salir?
  */
