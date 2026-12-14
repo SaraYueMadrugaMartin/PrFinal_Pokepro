@@ -201,7 +201,8 @@ public class MainPokepro
 	    }
 	    while (!teclaSeleccionada.isEmpty());
 	    
-	    System.out.println("¡Genial! Preparáos tu pokemon y tú para empezar una nueva aventura...");
+	    System.out.println("¡Genial! Preparáos tu pokemon y tú para empezar una nueva aventura...\n");
+	    mapa.barraCarga();
 	    mapa.moverJugador(jugador.emoji);
 	}
 	
