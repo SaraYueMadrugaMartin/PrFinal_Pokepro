@@ -3,24 +3,24 @@ import java.util.Scanner;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.BufferedWriter;
+import java.io.BufferedReader;
+import java.io.FileReader;
 import java.io.IOException;
 
 public class MainPokepro
 {
-	// Variables de colores.
-	final String VERDE = "\u001B[32m";
-	final String ROJO = "\u001B[31m";
-	final String AMARILLO = "\u001B[33m";
-	final String BLANCO = "\u001B[0m";
-	final String AZUL = "\u001B[96m";
-	//
+	// CONSTANTES
+	final static String VERDE = "\u001B[32m";
+	final static String ROJO = "\u001B[31m";
+	final static String AMARILLO = "\u001B[33m";
+	final static String BLANCO = "\u001B[0m";
+	final static String AZUL = "\u001B[96m";
+	final static String GRIS = "\u001B[90m";
+	final static String MARRON = "\u001B[38;5;178m";
+	final static String opcionSiNo = (BLANCO + "(" + VERDE + "s" + BLANCO + "/" + ROJO + "n" + BLANCO + ")");
 	
-	// Variables globales de la clase.
-	Scanner teclado = new Scanner(System.in); // Variable global para poder introducir entradas de teclado.
-	Pokepro[] pokepro = new Pokepro[9];
-	String opcionSiNo = (BLANCO + "(" + VERDE + "s" + BLANCO + "/" + ROJO + "n" + BLANCO + ")");
-	Pokepro jugador;
-	MapasMundo mapa;
+	final static char SIGUIENTE_MAPA = 'S';
+    final static char ANTERIOR_MAPA = 'B';
 	//
 	
 	/**
@@ -29,18 +29,18 @@ public class MainPokepro
 	 */
 	public static void main(String[] args)
 	{
-		MainPokepro game = new MainPokepro();
+		Scanner teclado = new Scanner(System.in);
+		Pokepro[] pokepro = new Pokepro[9];
+		Pokepro jugador = new Pokepro();
 		
-		game.mapa = new MapasMundo();
-		game.jugador = new Pokepro();
-		game.menuInicial();
+		menuInicial(teclado, pokepro, jugador);
     }
 	
 	/**
 	 * Método que se encarga de mostrar el menú inicial al jugador.
 	 * Gestiona la lógica de elegir entre las opciones.
 	 */
-	public void menuInicial()
+	public static void menuInicial(Scanner teclado, Pokepro[] pokepro, Pokepro jugador)
 	{
 		String[] nombresOpciones = {"Nuevo Juego", "Exportar PROkedex", "Abrir PROkedex", "Salir"};
 		int seleccionOpcion = 0;
@@ -69,7 +69,7 @@ public class MainPokepro
 		    else if(teclaSeleccionada.isEmpty())
 		    {
 		    	menuActivo = false;
-		    	ejecutarOpciones(seleccionOpcion);
+		    	ejecutarOpciones(teclado, seleccionOpcion, pokepro, jugador);
 		    }
 		}
 	}
@@ -78,7 +78,7 @@ public class MainPokepro
 	 * Método que se encarga de gestionar qué cabecera mostrar.
 	 * @param cabecera Nombre de la cabecera que se quiere mostrar.
 	 */
-	public void imprimirCabeceras(String cabecera)
+	public static void imprimirCabeceras(String cabecera)
 	{
 		if(cabecera.equals("titulo"))
 		{
@@ -113,7 +113,7 @@ public class MainPokepro
 	 * Método que se encarga de gestionar la lógica de las opciones que se ofrecen al jugador.
 	 * @param opcion Número de la opción que ha escogido el jugador en el menú.
 	 */
-	public void ejecutarOpciones(int opcion)
+	public static void ejecutarOpciones(Scanner teclado, int opcion, Pokepro[] pokepro, Pokepro jugador)
 	{
 		String teclaSeleccionada;
 		
@@ -121,17 +121,17 @@ public class MainPokepro
 		{
 			System.out.println("¡Comienzas una nueva partida!");
 			// TODO: Lógica de pasar al primer mundo.
-			nuevoJuego();
+			nuevoJuego(teclado, jugador);
 		}
 		else if(opcion == 1)
 		{
-			exportarProkedex();
-			preguntaContinuar();
+			exportarProkedex(pokepro);
+			preguntaContinuar(teclado, pokepro, jugador);
 		}
 		else if(opcion == 2)
 		{
 			System.out.println("Se ha abierto tu PROkedex.");
-			abrirProkedex();
+			abrirProkedex(teclado, pokepro, jugador);
 		}
 		else if(opcion == 3)
 		{
@@ -143,7 +143,7 @@ public class MainPokepro
 				System.exit(0);
 			}
 			else if(teclaSeleccionada.equalsIgnoreCase("n"))
-				menuInicial();
+				menuInicial(teclado, pokepro, jugador);
 		}
 	}
 	
@@ -152,7 +152,7 @@ public class MainPokepro
 	 * Ofrece al jugador elegir entre las tres PokePRO.
 	 * Lanza al siguiente nivel.
 	 */
-	public void nuevoJuego()
+	public static void nuevoJuego(Scanner teclado, Pokepro jugador)
 	{
 		String teclaSeleccionada;
 		
@@ -166,7 +166,7 @@ public class MainPokepro
 	    System.out.println("|        [1]           [2]           [3]         |");
 	    System.out.println("'================================================'");
 	    
-	    String seleccion = pedirPokePRO();
+	    String seleccion = pedirPokePRO(teclado);
 	    
 	    if (seleccion.equals("1"))
 	    {
@@ -202,8 +202,8 @@ public class MainPokepro
 	    while (!teclaSeleccionada.isEmpty());
 	    
 	    System.out.println("¡Genial! Preparáos tu pokemon y tú para empezar una nueva aventura...\n");
-	    mapa.barraCarga();
-	    mapa.moverJugador(jugador.emoji);
+	    barraCarga();
+	    moverJugador(teclado, jugador.emoji);
 	}
 	
 	/**
@@ -211,7 +211,7 @@ public class MainPokepro
 	 * Se repite la petición de la tecla hasta que el usuario introduce una opción válida (1, 2 o 3).
 	 * @return teclaSeleccionada La opción que elige el jugador de tipo String.
 	 */
-	public String pedirPokePRO()
+	public static String pedirPokePRO(Scanner teclado)
 	{
 		String teclaSeleccionada;
 
@@ -233,7 +233,7 @@ public class MainPokepro
 	 * Método que gestiona la lógica para la exportación del documento con la información de la PROkedex.
 	 * Imprime la cabecera y los datos de los pokemons.
 	 */
-	public void exportarProkedex()
+	public static void exportarProkedex(Pokepro[] pokepro)
 	{
 		File carpetaExports = new File("exports");
 		File archivo = new File(carpetaExports, "myLastPROkedex.txt");
@@ -268,7 +268,7 @@ public class MainPokepro
 	            escritor.newLine();
 	            escritor.write("Type = " + pokepro[i].type);
 	            escritor.newLine();
-	            escritor.write("Descubierto = " + pokepro[i].descubierto);
+	            // escritor.write("Descubierto = " + pokepro[i]); // Añadir algo para saber si se ha descubierto o no.
 	            escritor.newLine();
 	            escritor.write("--------------------------");
 	            escritor.newLine();
@@ -289,10 +289,8 @@ public class MainPokepro
 	 * Rellena los huecos del array vacíos con los atributos de cada uno de los pokemons.
 	 * Pregunta al usuario si quiere continuar en el juego o si quiere salir.
 	 */
-	public void abrirProkedex()
+	public static void abrirProkedex(Scanner teclado, Pokepro[] pokepro, Pokepro jugador)
 	{
-		String teclaSeleccionada;
-		
 		imprimirCabeceras("prokedex"); // Llamada al método de imprimir la cabecera de la pantalla de Prokedex.
 		
 		for (int i = 0; i < pokepro.length; i++)
@@ -304,13 +302,19 @@ public class MainPokepro
 		    System.out.println("Name = " + pokepro[i].name);
 		    System.out.println("Emoji = " + pokepro[i].emoji);
 		    System.out.println("Type = " + pokepro[i].type);
-		    System.out.println("Descubierto = " + pokepro[i].descubierto);
+		    // System.out.println("Descubierto = " + pokepro[i].descubierto); // Añadir para saber si se ha descubierto o no.
 		    System.out.println("----------------------");
 		}
-		preguntaContinuar();
+		preguntaContinuar(teclado, pokepro, jugador);
 	}
 	
-	public void preguntaContinuar()
+	/**
+	 * 
+	 * @param teclado
+	 * @param pokepro
+	 * @param jugador
+	 */
+	public static void preguntaContinuar(Scanner teclado, Pokepro[] pokepro, Pokepro jugador)
 	{
 		String teclaSeleccionada;
 		
@@ -326,12 +330,217 @@ public class MainPokepro
 		while (!teclaSeleccionada.equals("1") && !teclaSeleccionada.equals("2"));
 		
 		if (teclaSeleccionada.equals("1"))
-			menuInicial();
+			menuInicial(teclado, pokepro, jugador);
 		else
 		{
 			System.out.println("¡Hasta otra! Tus pokémons te estarán esperando.");
 			System.exit(0);
 		}
+	}
+	
+	// LÓGICA MAPAS //
+	/**
+	 * 
+	 * @param ruta
+	 * @return
+	 */
+	public static char[][] cargarMapa(String ruta)
+	{
+	    char[][] mapa = null;
+
+	    try (BufferedReader lector = new BufferedReader(new FileReader(ruta)))
+	    {
+	        java.util.ArrayList<char[]> filas = new java.util.ArrayList<>();
+	        String linea;
+
+	        while ((linea = lector.readLine()) != null)
+	        	filas.add(linea.toCharArray());
+
+	        mapa = filas.toArray(new char[0][]);
+	    }
+	    catch (IOException e)
+	    {
+	        System.out.println("Error al cargar el mapa: " + e.getMessage());
+	    }
+
+	    return mapa;
+	}
+	
+	public static char[][][] crearMapas()
+	{
+	    char[][][] mapas = {cargarMapa("maps/PUEBLO_INFORMATICA.txt"), cargarMapa("maps/BOSQUE_GRANDE.txt"), cargarMapa("maps/GIMNASIO_LAMARR.txt")};
+
+	    return mapas;
+	}
+	
+	/**
+	 * 
+	 * @param mundoActual
+	 * @param posJugador
+	 * @param emojiJugador
+	 */
+	public static void imprimirMapa(char[][] mundoActual, int[] posJugador, String emojiJugador)
+    {
+        for (int i = 0; i < mundoActual.length; i++)
+        {
+            for (int j = 0; j < mundoActual[i].length; j++)
+            {
+                if (i == posJugador[0] && j == posJugador[1])
+                    System.out.print(emojiJugador);
+                else if(mundoActual[i][j] == '#')
+                    System.out.print(MARRON + mundoActual[i][j] + " " + BLANCO);
+                else if(mundoActual[i][j] == 'v')
+                	System.out.print(VERDE + mundoActual[i][j] + " " + BLANCO);
+                else if (mundoActual[i][j] == SIGUIENTE_MAPA || mundoActual[i][j] == ANTERIOR_MAPA)
+                    System.out.print("  ");
+                else
+                    System.out.print("  ");
+            }
+            System.out.println();
+        }
+    }
+    
+	/**
+	 * 
+	 * @param mapas
+	 * @param indexMapaActual
+	 * @param posJugador
+	 * @param frasesBienvenida
+	 * @return
+	 */
+    public static int cambiarMapa(char[][][] mapas, int indexMapaActual, int[] posJugador, String[] frasesBienvenida)
+    {
+    	char salida = mapas[indexMapaActual][posJugador[0]][posJugador[1]];
+
+        if (salida == ANTERIOR_MAPA && indexMapaActual > 0)
+            indexMapaActual--;
+        else if (salida == SIGUIENTE_MAPA && indexMapaActual < mapas.length - 1)
+            indexMapaActual++;
+        else
+            return indexMapaActual;
+
+        posJugador[0] = 1;
+        posJugador[1] = 1;
+
+        mostrarFraseBienvenida(indexMapaActual, frasesBienvenida);
+
+        return indexMapaActual;
+	}
+    
+    public static void mostrarFraseBienvenida(int indexMapaActual, String[] frasesBienvenida)
+    {
+    	System.out.println("\n" + frasesBienvenida[indexMapaActual]);
+	}
+    
+    /**
+     * 
+     * @param direccion
+     * @param mundoActual
+     * @param posJugador
+     * @return
+     */
+    public static boolean getTeclaMovimiento(char direccion, char[][] mundoActual, int[] posJugador)
+    {
+    	int nuevaFila = posJugador[0];
+    	int nuevaColumna = posJugador[1];
+        direccion = Character.toLowerCase(direccion);
+
+        if (direccion == 'w')
+            nuevaFila--;
+        else if (direccion == 's')
+            nuevaFila++;
+        else if (direccion == 'a')
+            nuevaColumna--;
+        else if (direccion == 'd')
+            nuevaColumna++;
+        else
+        	return false;
+
+        if (nuevaFila < 0 || nuevaFila >= mundoActual.length || nuevaColumna < 0 || nuevaColumna >= mundoActual[nuevaFila].length || mundoActual[nuevaFila][nuevaColumna] == '#')
+        	return false;
+        
+        posJugador[0] = nuevaFila;
+        posJugador[1] = nuevaColumna;
+        
+        return true;
+    }
+    
+    /**
+     * 
+     * @param teclado
+     * @param emojiJugador
+     */
+    public static void moverJugador(Scanner teclado, String emojiJugador)
+    {
+    	char[][][] mapas = crearMapas();    	
+    	int[] posJugador = {1, 1}; // [0] = fila; [1] = columna
+    	int indexMapaActual = 0;
+
+        String[] frasesBienvenida =
+        {
+            "¡Te damos la bienvenida a Pueblo Informática!",
+            "Estás en Bosque Grande. ¡Ten cuidado con los pokemons salvajes!",
+            "¡Has llegado al Gimnasio Lamarr, demuestra todo lo que has aprendido!"
+        };
+        
+        for (char[][] mapa : mapas)
+        {
+            if (mapa == null)
+            {
+                System.out.println("No se han podido cargar todos los mapas.");
+                return;
+            }
+        }
+
+        mostrarFraseBienvenida(indexMapaActual, frasesBienvenida);
+        
+    	System.out.println("Utiliza W, A, S, D para moverte.\n");
+        
+    	imprimirMapa(mapas[indexMapaActual], posJugador, emojiJugador);
+        
+        while (true)
+        {
+        	String direccion = teclado.nextLine();
+            
+            if (direccion.isEmpty())
+                continue;
+            
+            char tecla = Character.toLowerCase(direccion.charAt(0));
+
+            boolean movimientoRealizado = getTeclaMovimiento(tecla, mapas[indexMapaActual], posJugador);
+
+            if (movimientoRealizado)
+            {
+                indexMapaActual = cambiarMapa(mapas, indexMapaActual, posJugador, frasesBienvenida);
+                imprimirMapa(mapas[indexMapaActual], posJugador, emojiJugador);
+            }
+            else
+            	System.out.println("No puedes moverte en esa dirección.");
+        }
+    }
+    
+    /**
+     * 
+     */
+    public static void barraCarga()
+    {
+    	System.out.print("Cargando...\n");
+    	
+    	for (int i = 0; i < 20; i++)
+	    {
+	        System.out.print("-");
+
+	        try
+	        {
+	            Thread.sleep(60);
+	        }
+	        catch (InterruptedException e)
+	        {
+	            Thread.currentThread().interrupt();
+	            return;
+	        }
+	    }
+    	System.out.println();
 	}
 }
 
