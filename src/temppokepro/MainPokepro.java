@@ -15,16 +15,17 @@ public class MainPokepro
 	final static String AMARILLO = "\u001B[33m";
 	final static String BLANCO = "\u001B[0m";
 	final static String AZUL = "\u001B[96m";
-	final static String GRIS = "\u001B[90m";
 	final static String MARRON = "\u001B[38;5;178m";
+	final static String ROSA = "\u001B[95m";
 	final static String opcionSiNo = (BLANCO + "(" + VERDE + "s" + BLANCO + "/" + ROJO + "n" + BLANCO + ")");
+	final static String opcionUnoDos = (BLANCO + "(" + VERDE + "1" + BLANCO + "/" + ROJO + "2" + BLANCO + ")");
 	
 	final static char SIGUIENTE_MAPA = 'S';
     final static char ANTERIOR_MAPA = 'B';
 	//
 	
 	/**
-	 * Método main del programa. Crea los objetos necesarios (mapa y jugador) y ejecuta el menú principal.
+	 * Método principal del programa. Inicializa el Scanner, la PROkedex y el jugador, y ejecuta el menú principal.
 	 * @param args
 	 */
 	public static void main(String[] args)
@@ -44,13 +45,12 @@ public class MainPokepro
 	{
 		String[] nombresOpciones = {"Nuevo Juego", "Exportar PROkedex", "Abrir PROkedex", "Salir"};
 		int seleccionOpcion = 0;
-		boolean menuActivo = true;
 		
 		imprimirCabeceras("titulo"); // Llamada al método de imprimir el título del juego.
 		
 		System.out.println(AZUL + "Pulsa W para cambiar a la opción de arriba o S para cambiar a la opción de abajo y pulsa Enter." + BLANCO);
 		
-		while (menuActivo)
+		while (true)
 		{			
 		    for (int i = 0; i < nombresOpciones.length; i++)
 		    {
@@ -68,8 +68,8 @@ public class MainPokepro
 		    	seleccionOpcion++;
 		    else if(teclaSeleccionada.isEmpty())
 		    {
-		    	menuActivo = false;
 		    	ejecutarOpciones(teclado, seleccionOpcion, pokepro, jugador);
+		    	imprimirCabeceras("titulo");
 		    }
 		}
 	}
@@ -121,7 +121,7 @@ public class MainPokepro
 		{
 			System.out.println("¡Comienzas una nueva partida!");
 			// TODO: Lógica de pasar al primer mundo.
-			nuevoJuego(teclado, jugador);
+			nuevoJuego(teclado, jugador, pokepro);
 		}
 		else if(opcion == 1)
 		{
@@ -143,7 +143,7 @@ public class MainPokepro
 				System.exit(0);
 			}
 			else if(teclaSeleccionada.equalsIgnoreCase("n"))
-				menuInicial(teclado, pokepro, jugador);
+				return;
 		}
 	}
 	
@@ -152,7 +152,7 @@ public class MainPokepro
 	 * Ofrece al jugador elegir entre las tres PokePRO.
 	 * Lanza al siguiente nivel.
 	 */
-	public static void nuevoJuego(Scanner teclado, Pokepro jugador)
+	public static void nuevoJuego(Scanner teclado, Pokepro jugador, Pokepro[] pokepro)
 	{
 		String teclaSeleccionada;
 		
@@ -203,7 +203,7 @@ public class MainPokepro
 	    
 	    System.out.println("¡Genial! Preparáos tu pokemon y tú para empezar una nueva aventura...\n");
 	    barraCarga();
-	    moverJugador(teclado, jugador.emoji);
+	    moverJugador(teclado, jugador.emoji, pokepro);
 	}
 	
 	/**
@@ -295,24 +295,31 @@ public class MainPokepro
 		
 		for (int i = 0; i < pokepro.length; i++)
 		{
-		    if (pokepro[i] == null) // Para comprobar que los huecos del array ya ha sido asignados.
-		        pokepro[i] = new Pokepro();
+		    if (pokepro[i] == null)
+		    {
+		        System.out.println("Number = " + i);
+		        System.out.println("Name = Unknown");
+		        System.out.println("Emoji = Unknown");
+		        System.out.println("Type = Unknown");
+		    }
+		    else
+		    {
+		        System.out.println("Number = " + pokepro[i].number);
+		        System.out.println("Name = " + pokepro[i].name);
+		        System.out.println("Emoji = " + pokepro[i].emoji);
+		        System.out.println("Type = " + pokepro[i].type);
+		    }
 
-		    System.out.println("Number = " + pokepro[i].number);
-		    System.out.println("Name = " + pokepro[i].name);
-		    System.out.println("Emoji = " + pokepro[i].emoji);
-		    System.out.println("Type = " + pokepro[i].type);
-		    // System.out.println("Descubierto = " + pokepro[i].descubierto); // Añadir para saber si se ha descubierto o no.
 		    System.out.println("----------------------");
 		}
 		preguntaContinuar(teclado, pokepro, jugador);
 	}
 	
 	/**
-	 * 
-	 * @param teclado
-	 * @param pokepro
-	 * @param jugador
+	 * Método que gestiona el volver al menú inicial o salir del juego.
+	 * @param teclado Scanner para leer la opción seleccionada.
+	 * @param pokepro Array de la PROkedex.
+	 * @param jugador Objeto que representa al jugador.
 	 */
 	public static void preguntaContinuar(Scanner teclado, Pokepro[] pokepro, Pokepro jugador)
 	{
@@ -320,7 +327,7 @@ public class MainPokepro
 		
 		do
 		{
-			System.out.println("¿Quieres volver al menú principal(1) o salir del juego(2)? \n(1/2)");
+			System.out.println("¿Quieres volver al menú principal(1) o salir del juego(2)? " + opcionUnoDos);
 			teclaSeleccionada = teclado.nextLine();
 			
 			if (!teclaSeleccionada.equals("1") && !teclaSeleccionada.equals("2"))
@@ -330,7 +337,7 @@ public class MainPokepro
 		while (!teclaSeleccionada.equals("1") && !teclaSeleccionada.equals("2"));
 		
 		if (teclaSeleccionada.equals("1"))
-			menuInicial(teclado, pokepro, jugador);
+			return;
 		else
 		{
 			System.out.println("¡Hasta otra! Tus pokémons te estarán esperando.");
@@ -340,15 +347,15 @@ public class MainPokepro
 	
 	// LÓGICA MAPAS //
 	/**
-	 * 
-	 * @param ruta
-	 * @return
+	 * Método que carga un mapa desde un archivo de texto en UTF-8.
+	 * @param ruta Ruta del archivo del mapa.
+	 * @return Matriz del mapa o null si se produce un error de lectura.
 	 */
 	public static char[][] cargarMapa(String ruta)
 	{
 	    char[][] mapa = null;
 
-	    try (BufferedReader lector = new BufferedReader(new FileReader(ruta)))
+	    try (BufferedReader lector = new BufferedReader(new FileReader(ruta, java.nio.charset.StandardCharsets.UTF_8)))
 	    {
 	        java.util.ArrayList<char[]> filas = new java.util.ArrayList<>();
 	        String linea;
@@ -366,6 +373,10 @@ public class MainPokepro
 	    return mapa;
 	}
 	
+	/**
+	 * Método que carga los tres mapas del juego.
+	 * @return Array con las matrices de los mapas.
+	 */
 	public static char[][][] crearMapas()
 	{
 	    char[][][] mapas = {cargarMapa("maps/PUEBLO_INFORMATICA.txt"), cargarMapa("maps/BOSQUE_GRANDE.txt"), cargarMapa("maps/GIMNASIO_LAMARR.txt")};
@@ -374,10 +385,11 @@ public class MainPokepro
 	}
 	
 	/**
-	 * 
-	 * @param mundoActual
-	 * @param posJugador
-	 * @param emojiJugador
+	 * Método que se encarga de imprimir el mapa actual y la posición del jugador.
+	 * Tiene en cuenta los símbolos de límites, hierba, salidas y otros elementos interactuables del mapa.
+	 * @param mundoActual Matriz del mapa actual.
+	 * @param posJugador Coordenadas del jugador.
+	 * @param emojiJugador Emoji que representa al jugador.
 	 */
 	public static void imprimirMapa(char[][] mundoActual, int[] posJugador, String emojiJugador)
     {
@@ -393,6 +405,8 @@ public class MainPokepro
                 	System.out.print(VERDE + mundoActual[i][j] + " " + BLANCO);
                 else if (mundoActual[i][j] == SIGUIENTE_MAPA || mundoActual[i][j] == ANTERIOR_MAPA)
                     System.out.print("  ");
+                else if (mundoActual[i][j] == '☆' || mundoActual[i][j] == '⚐' || mundoActual[i][j] == '☺' || mundoActual[i][j] == '☻')
+                   System.out.print(ROSA + mundoActual[i][j] + " " + BLANCO);
                 else
                     System.out.print("  ");
             }
@@ -401,12 +415,12 @@ public class MainPokepro
     }
     
 	/**
-	 * 
-	 * @param mapas
-	 * @param indexMapaActual
-	 * @param posJugador
-	 * @param frasesBienvenida
-	 * @return
+	 * Método que gestiona la lógica de cambiar de mapa cuando se llega a la salida de cada región.
+	 * @param mapas Array con todos los mapas.
+	 * @param indexMapaActual Índice del mapa actual.
+	 * @param posJugador Coordenadas del jugador.
+	 * @param frasesBienvenida Mensajes de bienvenida de cada mapa.
+	 * @return Índice del mapa resultante.
 	 */
     public static int cambiarMapa(char[][][] mapas, int indexMapaActual, int[] posJugador, String[] frasesBienvenida)
     {
@@ -427,17 +441,22 @@ public class MainPokepro
         return indexMapaActual;
 	}
     
+    /**
+     * Método que muestra el mensaje de bienvenida del mapa actual.
+     * @param indexMapaActual Índice del mapa actual.
+     * @param frasesBienvenida Array con los mensajes de bienvenida.
+     */
     public static void mostrarFraseBienvenida(int indexMapaActual, String[] frasesBienvenida)
     {
     	System.out.println("\n" + frasesBienvenida[indexMapaActual]);
 	}
     
     /**
-     * 
-     * @param direccion
-     * @param mundoActual
-     * @param posJugador
-     * @return
+     * Método que comprueba las teclas introducidas para ejecutar la dirección que escoge el jugador para moverse en el mapa.
+     * @param direccion Tecla de movimiento introducida.
+     * @param mundoActual Matriz del mapa actual.
+     * @param posJugador Coordenadas del jugador.
+     * @return true si el movimiento se realiza y false si no.
      */
     public static boolean getTeclaMovimiento(char direccion, char[][] mundoActual, int[] posJugador)
     {
@@ -459,22 +478,35 @@ public class MainPokepro
         if (nuevaFila < 0 || nuevaFila >= mundoActual.length || nuevaColumna < 0 || nuevaColumna >= mundoActual[nuevaFila].length || mundoActual[nuevaFila][nuevaColumna] == '#')
         	return false;
         
+        char casilla = mundoActual[nuevaFila][nuevaColumna];
+
+        if (casilla == '☆' || casilla == '⚐' || casilla == '☺' || casilla == '☻')
+        {
+            hablarNPC(casilla);
+            return false;
+        }
+
+        if (casilla != ' ' && casilla != 'v' && casilla != SIGUIENTE_MAPA && casilla != ANTERIOR_MAPA)
+            return false;
+
         posJugador[0] = nuevaFila;
         posJugador[1] = nuevaColumna;
-        
+
         return true;
     }
     
     /**
-     * 
-     * @param teclado
-     * @param emojiJugador
+     * Método que gestiona el sistema de movimiento del jugador y la exploración de los mapas.
+     * @param teclado Scanner para leer las teclas.
+     * @param emojiJugador Emoji que representa al jugador.
+     * @param pokepro Array de la PROkedex.
      */
-    public static void moverJugador(Scanner teclado, String emojiJugador)
+    public static void moverJugador(Scanner teclado, String emojiJugador, Pokepro[] pokepro)
     {
     	char[][][] mapas = crearMapas();    	
     	int[] posJugador = {1, 1}; // [0] = fila; [1] = columna
     	int indexMapaActual = 0;
+    	double probabilidadPokemon = 0.25;
 
         String[] frasesBienvenida =
         {
@@ -483,27 +515,44 @@ public class MainPokepro
             "¡Has llegado al Gimnasio Lamarr, demuestra todo lo que has aprendido!"
         };
         
-        for (char[][] mapa : mapas)
+        for (int i = 0; i < mapas.length; i++)
         {
-            if (mapa == null)
+            if (mapas[i] == null || mapas[i].length < 2 || mapas[i][1].length < 2)
             {
-                System.out.println("No se han podido cargar todos los mapas.");
+                System.out.println("No se han podido cargar todos los mapas correctamente.");
                 return;
             }
         }
 
         mostrarFraseBienvenida(indexMapaActual, frasesBienvenida);
         
-    	System.out.println("Utiliza W, A, S, D para moverte.\n");
+    	System.out.println("Utiliza W, A, S, D para moverte y P para volver al menú.\n");
         
     	imprimirMapa(mapas[indexMapaActual], posJugador, emojiJugador);
         
         while (true)
         {
-        	String direccion = teclado.nextLine();
+        	if (!teclado.hasNextLine())
+                return;
+        	
+        	String direccion = teclado.nextLine().trim();
+        	
+        	if (direccion.equalsIgnoreCase("p"))
+        	{
+        	    if (pauseGame(teclado))
+        	        return;
+
+        	    continue;
+        	}
             
             if (direccion.isEmpty())
                 continue;
+            
+            if (direccion.length() != 1)
+            {
+                System.out.println("Tecla no válida. Usa W, A, S o D.");
+                continue;
+            }
             
             char tecla = Character.toLowerCase(direccion.charAt(0));
 
@@ -511,6 +560,33 @@ public class MainPokepro
 
             if (movimientoRealizado)
             {
+            	char casilla = mapas[indexMapaActual][posJugador[0]][posJugador[1]];
+            	
+            	if (indexMapaActual == mapas.length - 1 && casilla == SIGUIENTE_MAPA)
+            	{
+            	    System.out.println(VERDE + "¡Enhorabuena! Has llegado al final del Gimnasio Lamarr." + BLANCO);
+            	    String respuesta;
+
+            	    do
+            	    {
+            	        System.out.println("¿Quieres volver al menú principal(1) o salir del juego(2)? " + opcionUnoDos);
+            	        respuesta = teclado.nextLine().trim();
+
+            	        if (!respuesta.equals("1") && !respuesta.equals("2"))
+            	            System.out.println("Tecla no válida. Introduce 1 o 2.");
+            	    }
+            	    while (!respuesta.equals("1") && !respuesta.equals("2"));
+
+            	    if (respuesta.equals("1"))
+            	        return;
+
+            	    System.out.println("¡Hasta otra! Tus pokémons te estarán esperando.");
+            	    System.exit(0);
+            	}
+            	
+                if (casilla == 'v' && Math.random() < probabilidadPokemon)
+                    capturaPokemon(pokepro, teclado);
+
                 indexMapaActual = cambiarMapa(mapas, indexMapaActual, posJugador, frasesBienvenida);
                 imprimirMapa(mapas[indexMapaActual], posJugador, emojiJugador);
             }
@@ -520,7 +596,136 @@ public class MainPokepro
     }
     
     /**
-     * 
+     * Método que gestiona la pausa del juego y pregunta si se desea volver al menú principal.
+     * @param teclado Scanner para leer la respuesta.
+     * @return true si se desea volver al menú y false si no.
+     */
+    public static boolean pauseGame(Scanner teclado)
+    {
+        String respuesta;
+
+        do
+        {
+            System.out.print("¿Quieres volver al menú principal? " + opcionSiNo);
+            respuesta = teclado.nextLine().trim();
+
+            if (!respuesta.equalsIgnoreCase("s") && !respuesta.equalsIgnoreCase("n"))
+                System.out.println("Respuesta no válida. Usa s o n.");
+        }
+        while (!respuesta.equalsIgnoreCase("s") && !respuesta.equalsIgnoreCase("n"));
+
+        return respuesta.equalsIgnoreCase("s");
+    }
+    
+    /**
+     * Método que muestra un mensaje según el icono de interacción.
+     * @param icono Emoji del icono seleccionado.
+     */
+    public static void hablarNPC(char icono)
+	{
+		if (icono == '☆')
+			System.out.println("☆ ¡Una estrella brillante! Pero está muy alta para cogerla.");
+		else if (icono == '⚐')
+			System.out.println("⚐ Esta bandera marca la salida de la zona.");
+		else if (icono == '☺')
+			System.out.println("☺ Entrenador: ¡Bienvenido al gimnasio!");
+		else if (icono == '☻')
+			System.out.println("☻ Líder Lamarr: La salida está al fondo, ¡suerte!");
+		else
+			System.out.println("No puedes moverte en esa dirección.");
+	}
+    
+    /**
+     * Método que gestiona el sistema de encuentro y captura de un pokémon salvaje.
+     * Se pregunta al jugador si quiere capturarlo o no. Tiene un 50% de probabilidades de capturarlo si decide lanzarle la pokeball.
+     * @param pokepro Array de la PROkedex.
+     * @param teclado Scanner para leer la respuesta del jugador.
+     */
+    public static void capturaPokemon(Pokepro[] pokepro, Scanner teclado)
+    {
+    	String[] nombres =
+    	    {
+    	        Assets.VOLTACHU_NAME,
+    	        Assets.VERDESAURIO_NAME,
+    	        Assets.FLAMAMANDRA_NAME,
+    	        Assets.SQUIRTUGA_NAME,
+    	        Assets.GUSANOPIE_NAME,
+    	        Assets.MIAURICIO_NAME,
+    	        Assets.GENGANSTER_NAME,
+    	        Assets.EEVEECTOR_NAME,
+    	        Assets.DORMILAX_NAME
+    	    };
+
+    	    String[] emojis =
+    	    {
+    	        Assets.VOLTACHU_EMOJI,
+    	        Assets.VERDESAURIO_EMOJI,
+    	        Assets.FLAMAMANDRA_EMOJI,
+    	        Assets.SQUIRTUGA_EMOJI,
+    	        Assets.GUSANOPIE_EMOJI,
+    	        Assets.MIAURICIO_EMOJI,
+    	        Assets.GENGANSTER_EMOJI,
+    	        Assets.EEVEECTOR_EMOJI,
+    	        Assets.DORMILAX_EMOJI
+    	    };
+
+    	    String[] tipos =
+    	    {
+    	        Assets.VOLTACHU_TYPE,
+    	        Assets.VERDESAURIO_TYPE,
+    	        Assets.FLAMAMANDRA_TYPE,
+    	        Assets.SQUIRTUGA_TYPE,
+    	        Assets.GUSANOPIE_TYPE,
+    	        Assets.MIAURICIO_TYPE,
+    	        Assets.GENGANSTER_TYPE,
+    	        Assets.EEVEECTOR_TYPE,
+    	        Assets.DORMILAX_TYPE
+    	    };
+
+    	    int numero = (int) (Math.random() * nombres.length);
+
+    	    System.out.println(AMARILLO + "¡Ha aparecido un Pokemon salvaje!" + BLANCO);
+    	    System.out.println(tipos[numero] + " " + nombres[numero] + " " + emojis[numero]);
+    	    
+    	    String respuesta;
+
+    	    do
+    	    {
+    	        System.out.print("¿Quieres intentar capturarlo con una pokeball? " + opcionSiNo);
+    	        respuesta = teclado.nextLine().trim();
+
+    	        if (!respuesta.equalsIgnoreCase("s") && !respuesta.equalsIgnoreCase("n"))
+    	            System.out.println("Respuesta no válida. Usa s o n.");
+
+    	    }
+    	    while (!respuesta.equalsIgnoreCase("s") && !respuesta.equalsIgnoreCase("n"));
+
+    	    if (respuesta.equalsIgnoreCase("s"))
+    	    {
+    	        if (Math.random() < 0.5)
+    	        {
+    	            if (pokepro[numero] == null)
+    	            {
+    	                pokepro[numero] = new Pokepro();
+    	                pokepro[numero].number = numero;
+    	                pokepro[numero].name = nombres[numero];
+    	                pokepro[numero].emoji = emojis[numero];
+    	                pokepro[numero].type = tipos[numero];
+
+    	                System.out.println(VERDE + "¡Pokemon capturado y registrado!" + BLANCO);
+    	            }
+    	            else
+    	            	System.out.println("Pokemon capturado. Ya está registrado en la PROkedex.");
+    	        }
+    	        else
+    	        	System.out.println(ROJO + "¡El Pokemon ha escapado de la pokeball!" + BLANCO);
+    	    }
+    	    else
+    	    	System.out.println("Has dejado escapar al Pokemon.");
+    }
+    
+    /**
+     * Método que muestra una barra de carga antes de iniciar la partida.
      */
     public static void barraCarga()
     {
