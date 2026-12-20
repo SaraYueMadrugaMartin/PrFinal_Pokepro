@@ -173,6 +173,7 @@ public class MainPokepro
 	    	jugador.name = Assets.VERDESAURIO_NAME;
 	    	jugador.type = Assets.VERDESAURIO_TYPE;
 	    	jugador.emoji = Assets.VERDESAURIO_EMOJI;
+	    	jugador.number = Assets.VERDESAURIO_POKEPRO;
 	    	System.out.println("Has elegido a... " + Assets.VERDESAURIO_TYPE + " " + Assets.VERDESAURIO_NAME + " " + Assets.VERDESAURIO_EMOJI);
 	    }	    	
 	    else if (seleccion.equals("2"))
@@ -180,6 +181,7 @@ public class MainPokepro
 	    	jugador.name = Assets.FLAMAMANDRA_NAME;
 	    	jugador.type = Assets.FLAMAMANDRA_TYPE;
 	    	jugador.emoji = Assets.FLAMAMANDRA_EMOJI;
+	    	jugador.number = Assets.FLAMAMANDRA_POKEPRO;
 	    	System.out.println("Has elegido a... " + Assets.FLAMAMANDRA_TYPE + " " + Assets.FLAMAMANDRA_NAME + " " + Assets.FLAMAMANDRA_EMOJI);
 	    }
 	    else if (seleccion.equals("3"))
@@ -187,7 +189,21 @@ public class MainPokepro
 	    	jugador.name = Assets.SQUIRTUGA_NAME;
 	    	jugador.type = Assets.SQUIRTUGA_TYPE;
 	    	jugador.emoji = Assets.SQUIRTUGA_EMOJI;
+	    	jugador.number = Assets.SQUIRTUGA_POKEPRO;
 	    	System.out.println("Has elegido a... " + Assets.SQUIRTUGA_TYPE + " " + Assets.SQUIRTUGA_NAME + " " + Assets.SQUIRTUGA_EMOJI);
+	    }
+	    
+	    int numero = jugador.number;
+
+	    if (pokepro[numero] == null)
+	    {
+	        pokepro[numero] = new Pokepro();
+	        pokepro[numero].number = jugador.number;
+	        pokepro[numero].name = jugador.name;
+	        pokepro[numero].emoji = jugador.emoji;
+	        pokepro[numero].type = jugador.type;
+
+	        System.out.println(VERDE + "¡Pokemon inicial registrado en la PROkedex!" + BLANCO);
 	    }
 	    
 	    System.out.println("Pulsa ENTER para empezar tu partida en Pueblo Informática 🏠");
@@ -297,7 +313,7 @@ public class MainPokepro
 		{
 		    if (pokepro[i] == null)
 		    {
-		        System.out.println("Number = " + i);
+		    	System.out.println("Number = -1");
 		        System.out.println("Name = Unknown");
 		        System.out.println("Emoji = Unknown");
 		        System.out.println("Type = Unknown");
@@ -702,7 +718,7 @@ public class MainPokepro
 
     	    if (respuesta.equalsIgnoreCase("s"))
     	    {
-    	        if (Math.random() < 0.5)
+    	        if (Math.random() < 0.25)
     	        {
     	            if (pokepro[numero] == null)
     	            {
@@ -748,13 +764,3 @@ public class MainPokepro
     	System.out.println();
 	}
 }
-
-/*
- * TODO: Recordatorios menos prioritarios:
- * - Asignar bien los colores correspondientes a cada tipo de texto (texto normal, avisos, sugerencias, etc).
- * - ¿Quieres sobreescribir el archivo .txt?
- * - Gestionar las opciones si falla la exportación del .txt.
- * - Meter como pequeña carga (delays) ¿?
- * - Comprobar todos las opciones malas que pueden meter los usuarios y gestionarlas.
- * - Aviso si quieren salir: Si sales del juego, se perderán todos los datos de la PROkedex, ¿estás seguro que quieres salir?
- */
